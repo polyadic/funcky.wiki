@@ -16,6 +16,32 @@ var something = Option.Some(1337);
 
 ```csharp
 var nothing = Option<int>.None();
+```
+
+### Select
+
+```csharp
+Option<bool> maybeBool =
+    from m in maybe
+    select m == 1337;
+```
+
+### Select Many 
+
+```csharp
+var result = from number in someNumber
+    from date in someDate
+    select Tuple.Create(number, date);
+```
+
+### Match
+
+```csharp
+bool isSome = maybe.Match(
+    none: false,
+    some: m => true
+);
+```
 
 ## How can I get the value?
 
