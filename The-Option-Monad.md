@@ -53,15 +53,15 @@ int integer? = 1337;
 
 You can access the Value directly via `i.Value`. The typical beginner question on the monad is therefore how to get to the value in a monad.
 
-The Option-Monad intentionally has no way to get to the value directly. But that is an unsafe operation, because it's possble that there is no value. Instead you should inject the behaviour into the monad.
+The Option-Monad intentionally has no way to get to the value directly because that would an unsafe operation. The whole point of an optional is that it sometimes has no value. Instead you should inject the behaviour into the monad.
 
-Example:
+The basic Example:
 
 ```cs
 int integer? = MaybeValue();
 
 if (integer.HasValue()) {
-  Console.WriteLine($"Value: {integer .Value}");
+  Console.WriteLine($"Value: {integer.Value}");
 }
 ```cs
 
@@ -71,6 +71,12 @@ Injecting the behaviour:
 Option<int> integer = MaybeValue();
 
 integer
-  .AndThen(i => Console.WriteLine($"Value: {i.Value}"));
+  .AndThen(i => Console.WriteLine($"Value: {i}"));
 ```cs
 
+Or in Linq syntax:
+
+```cs
+    from integer in MaybeValue()
+    select Console.WriteLine($"Value: {integer .Value}");
+```
