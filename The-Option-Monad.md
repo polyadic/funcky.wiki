@@ -58,10 +58,11 @@ The Option-Monad intentionally has no way to get to the value directly because t
 The basic Example:
 
 ```cs
-int integer? = MaybeValue();
+int? integer = MaybeValue();
 
-if (integer.HasValue()) {
-  Console.WriteLine($"Value: {integer.Value}");
+if (integer.HasValue())
+{
+    Console.WriteLine($"Value: {integer.Value}");
 }
 ```
 
@@ -77,6 +78,6 @@ integer
 Or in Linq syntax:
 
 ```cs
-    from integer in MaybeValue()
-    select Console.WriteLine($"Value: {integer .Value}");
+from integer in MaybeValue()
+select Console.WriteLine($"Value: {integer .Value}");
 ```
