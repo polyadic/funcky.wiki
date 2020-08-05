@@ -63,7 +63,7 @@ int integer? = MaybeValue();
 if (integer.HasValue()) {
   Console.WriteLine($"Value: {integer.Value}");
 }
-```cs
+```
 
 Injecting the behaviour:
 
@@ -72,7 +72,7 @@ Option<int> integer = MaybeValue();
 
 integer
   .AndThen(i => Console.WriteLine($"Value: {i}"));
-```cs
+```
 
 Or in Linq syntax:
 
