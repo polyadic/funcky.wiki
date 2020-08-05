@@ -48,7 +48,7 @@ bool isSome = maybe.Match(
 If you declare
 
 ```cs
-int integer? = 1337;
+int? integer = 1337;
 ```
 
 You can access the Value directly via `i.Value`. The typical beginner question on the monad is therefore how to get to the value in a monad.
